@@ -1,6 +1,19 @@
 {
   "urunler": [
     {
+      "ad": "Gold çeşit yüzük",
+      "slug": "gold-cesit-yuzuk",
+      "kategori": "yuzuk",
+      "fiyat": 600,
+      "gorsel": "images/urunler/gold-cesit-yuzuk-mx27z6dt-0.jpg",
+      "ek_gorseller": [],
+      "aciklama": "",
+      "malzeme": "",
+      "yeni": true,
+      "stokta": true,
+      "yayinda": true
+    },
+    {
       "ad": "çeşit çeşit kutu yüzük",
       "slug": "cesit-cesit-kutu-yuzuk",
       "kategori": "yuzuk",
