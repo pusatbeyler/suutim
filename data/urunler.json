@@ -1,6 +1,19 @@
 {
   "urunler": [
     {
+      "ad": "Yıldızlı kalın kaplama kolye",
+      "slug": "yildizli-kalin-kaplama-kolye",
+      "kategori": "kolye",
+      "fiyat": 280,
+      "gorsel": "images/urunler/yildizli-kalin-kaplama-kolye-mx27bnlz-0.jpg",
+      "ek_gorseller": [],
+      "aciklama": "",
+      "malzeme": "",
+      "yeni": true,
+      "stokta": true,
+      "yayinda": true
+    },
+    {
       "ad": "Kalpli xuping bileklik",
       "slug": "kalpli-xuping-bileklik",
       "kategori": "bileklik",
