@@ -1,6 +1,19 @@
 {
   "urunler": [
     {
+      "ad": "Kombo yıldız,ayıcık,kurdele",
+      "slug": "kombo-yildiz-ayicik-kurdele",
+      "kategori": "kolye",
+      "fiyat": 350,
+      "gorsel": "images/urunler/kombo-yildiz-ayicik-kurdele-mx27cvpt-0.jpg",
+      "ek_gorseller": [],
+      "aciklama": "",
+      "malzeme": "",
+      "yeni": true,
+      "stokta": true,
+      "yayinda": true
+    },
+    {
       "ad": "Yıldızlı kalın kaplama kolye",
       "slug": "yildizli-kalin-kaplama-kolye",
       "kategori": "kolye",
