@@ -10,14 +10,6 @@
   "kargo_bilgi": "Siparişler 1-3 iş günü içinde kargoya verilir. Tüm ürünler ücretsiz hediye paketinde gönderilir.",
   "slaytlar": [
     {
-      "gorsel": "images/hero-mobil.jpg",
-      "gorsel_masaustu": "images/hero.jpg",
-      "ust": "Yeni Koleksiyon",
-      "baslik": "Her gün takılacak kadar sade.",
-      "buton": "Koleksiyonu Keşfet",
-      "link": "#/urunler"
-    },
-    {
       "gorsel": "images/urunler/kalp-kolye.jpg",
       "ust": "Kolyeler",
       "baslik": "İnce zincirler, küçük detaylar.",
@@ -30,6 +22,21 @@
       "baslik": "Her güne bir parıltı.",
       "buton": "Küpeleri Gör",
       "link": "#/kategori/kupe"
+    },
+    {
+      "gorsel": "images/hero-mobil.jpg",
+      "gorsel_masaustu": "images/hero.jpg",
+      "ust": "Yeni Koleksiyon",
+      "baslik": "Her gün takılacak kadar sade.",
+      "buton": "Koleksiyonu Keşfet",
+      "link": "#/urunler"
+    },
+    {
+      "ust": "",
+      "baslik": "",
+      "buton": "Keşfet",
+      "link": "#/kategori/bileklik",
+      "gorsel": "images/ana/slayt-4-mx26s61h.jpg"
     }
   ],
   "banner": {
