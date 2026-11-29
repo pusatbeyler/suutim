@@ -24,7 +24,7 @@
     var g = [];
     if (u.gorsel) g.push(u.gorsel);
     (u.ek_gorseller || []).forEach(function (x) { var s = typeof x === 'string' ? x : (x && x.gorsel); if (s) g.push(s); });
-    return g.length ? g : ['/assets/logo-dikey.svg'];
+    return g.length ? g : ['assets/logo-dikey.svg'];
   }
   function store(key, val) {
     try {
@@ -251,13 +251,13 @@
   }
   function katImg(id) {
     var u = urunler.filter(function (x) { return x.kategori === id; })[0];
-    return u ? imgs(u)[0] : '/assets/logo-dikey.svg';
+    return u ? imgs(u)[0] : 'assets/logo-dikey.svg';
   }
 
   /* ---------- sayfalar ---------- */
   function vHome() {
     var defSlides = [
-      { img: site.hero_mobil || '/images/hero-mobil.jpg', imgD: site.hero_masaustu || '/images/hero.jpg', ust: site.hero_ust || 'Yeni Koleksiyon', baslik: site.hero_baslik || 'Her gün takılacak kadar sade.', href: '#/urunler', btn: 'Koleksiyonu Keşfet' },
+      { img: site.hero_mobil || 'images/hero-mobil.jpg', imgD: site.hero_masaustu || 'images/hero.jpg', ust: site.hero_ust || 'Yeni Koleksiyon', baslik: site.hero_baslik || 'Her gün takılacak kadar sade.', href: '#/urunler', btn: 'Koleksiyonu Keşfet' },
       { img: katImg('kolye'), ust: 'Kolyeler', baslik: 'İnce zincirler, küçük detaylar.', href: '#/kategori/kolye', btn: 'Kolyeleri Gör' },
       { img: katImg('kupe'), ust: 'Küpeler', baslik: 'Her güne bir parıltı.', href: '#/kategori/kupe', btn: 'Küpeleri Gör' }
     ];
@@ -379,7 +379,7 @@
   }
 
   function vBiz() {
-    return '<div class="about"><img src="/assets/logo-dikey.svg" alt="Suutim Takı"><p>' + esc(site.hakkimizda || 'Suutim, sade ve zamansız takıları sevenler için kuruldu.') + '</p></div>' +
+    return '<div class="about"><img src="assets/logo-dikey.svg" alt="Suutim Takı"><p>' + esc(site.hakkimizda || 'Suutim, sade ve zamansız takıları sevenler için kuruldu.') + '</p></div>' +
       '<div class="links">' +
         '<a href="' + igLink() + '" target="_blank" rel="noopener">' + I.ig + ' Instagram' + I.right + '</a>' +
         (waNo() ? '<a href="' + waLink('Merhaba, Suutim Takı hakkında bilgi almak istiyorum.') + '" target="_blank" rel="noopener">' + I.wa + ' WhatsApp' + I.right + '</a>' : '') +
@@ -520,7 +520,7 @@
   function footer() {
     var h = String(site.instagram || '').replace(/^@/, '');
     document.getElementById('dfIn').innerHTML =
-      '<div><img src="/assets/logo.svg" alt="Suutim"><p>' + esc(site.hakkimizda || '') + '</p></div>' +
+      '<div><img src="assets/logo.svg" alt="Suutim"><p>' + esc(site.hakkimizda || '') + '</p></div>' +
       '<div><h4>Alışveriş</h4><a href="#/urunler">Tüm Ürünler</a>' + KAT.map(function (k) { return '<a href="#/kategori/' + k.id + '">' + k.cogul + '</a>'; }).join('') + '</div>' +
       '<div><h4>Hesabım</h4><a href="#/favoriler">Favorilerim</a><a href="#/sepet">Sepetim</a><a href="#/ara">Ürün Ara</a></div>' +
       '<div><h4>İletişim</h4>' + (h ? '<a href="' + igLink() + '" target="_blank" rel="noopener">Instagram · @' + esc(h) + '</a>' : '') + (waNo() ? '<a href="' + waLink('Merhaba!') + '" target="_blank" rel="noopener">WhatsApp</a>' : '') + '<a href="#/hakkimizda">Hakkımızda</a></div>';
@@ -537,11 +537,15 @@
   }
   app.innerHTML = '<div style="padding:16px"><div class="sk" style="height:72px;width:100%;border-radius:36px"></div><div class="sk" style="margin-top:16px;aspect-ratio:4/5"></div></div>';
 
+  function rel(p) { return typeof p === 'string' ? p.replace(/^\/(?!\/)/, '') : p; }
   function load(u) { return fetch(u + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); }
-  Promise.all([load('/data/site.json'), load('/data/urunler.json')]).then(function (res) {
+  Promise.all([load('data/site.json'), load('data/urunler.json')]).then(function (res) {
     site = res[0] || {};
     urunler = ((res[1] && res[1].urunler) || []).filter(function (u) { return u && u.ad && u.yayinda !== false; });
-    urunler.forEach(function (u) { if (!u.slug) u.slug = slugify(u.ad); bySlug[u.slug] = u; });
+    urunler.forEach(function (u) { if (!u.slug) u.slug = slugify(u.ad); bySlug[u.slug] = u; u.gorsel = rel(u.gorsel); u.ek_gorseller = (u.ek_gorseller || []).map(function (x) { return typeof x === 'string' ? rel(x) : x; }); });
+    ['hero_mobil', 'hero_masaustu'].forEach(function (k) { if (site[k]) site[k] = rel(site[k]); });
+    (site.slaytlar || []).forEach(function (x) { if (x) { x.gorsel = rel(x.gorsel); if (x.gorsel_masaustu) x.gorsel_masaustu = rel(x.gorsel_masaustu); } });
+    if (site.banner && site.banner.gorsel) site.banner.gorsel = rel(site.banner.gorsel);
     drawerNav();
     footer();
     route();

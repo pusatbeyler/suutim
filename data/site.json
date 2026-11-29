@@ -4,28 +4,28 @@
   "duyuru": "El yapımı takılar · WhatsApp'tan kolay sipariş",
   "hero_ust": "Yeni Koleksiyon",
   "hero_baslik": "Her gün takılacak kadar sade.",
-  "hero_masaustu": "/images/hero.jpg",
-  "hero_mobil": "/images/hero-mobil.jpg",
+  "hero_masaustu": "images/hero.jpg",
+  "hero_mobil": "images/hero-mobil.jpg",
   "hakkimizda": "Suutim, sade ve zamansız takıları sevenler için kuruldu. Her parçayı küçük bir hikâye gibi tasarlıyor, özenle hazırlayıp hediye paketinde gönderiyoruz.",
   "kargo_bilgi": "Siparişler 1-3 iş günü içinde kargoya verilir. Tüm ürünler ücretsiz hediye paketinde gönderilir.",
   "slaytlar": [
     {
-      "gorsel": "/images/hero-mobil.jpg",
-      "gorsel_masaustu": "/images/hero.jpg",
+      "gorsel": "images/hero-mobil.jpg",
+      "gorsel_masaustu": "images/hero.jpg",
       "ust": "Yeni Koleksiyon",
       "baslik": "Her gün takılacak kadar sade.",
       "buton": "Koleksiyonu Keşfet",
       "link": "#/urunler"
     },
     {
-      "gorsel": "/images/urunler/kalp-kolye.jpg",
+      "gorsel": "images/urunler/kalp-kolye.jpg",
       "ust": "Kolyeler",
       "baslik": "İnce zincirler, küçük detaylar.",
       "buton": "Kolyeleri Gör",
       "link": "#/kategori/kolye"
     },
     {
-      "gorsel": "/images/urunler/inci-kupe.jpg",
+      "gorsel": "images/urunler/inci-kupe.jpg",
       "ust": "Küpeler",
       "baslik": "Her güne bir parıltı.",
       "buton": "Küpeleri Gör",
@@ -33,7 +33,7 @@
     }
   ],
   "banner": {
-    "gorsel": "/images/urunler/yildiz-bileklik.jpg",
+    "gorsel": "images/urunler/yildiz-bileklik.jpg",
     "ust": "Bileklikler",
     "baslik": "Bileğine küçük bir dokunuş",
     "buton": "İncele",

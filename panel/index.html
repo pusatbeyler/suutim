@@ -8,25 +8,34 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Suutim Panel">
 <title>Suutim · Mağaza Paneli</title>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/panel/panel.css">
+<link rel="stylesheet" href="panel.css">
 </head>
 <body>
 
 <!-- GİRİŞ -->
 <section class="login" id="login" hidden>
   <div class="login-box">
-    <img src="/assets/logo-dikey.svg" alt="Suutim" class="login-logo">
+    <img src="../assets/logo-dikey.svg" alt="Suutim" class="login-logo">
     <h1>Mağaza Paneli</h1>
-    <p>Ürünlerini eklemek ve düzenlemek için şifreni gir.</p>
+    <p id="loginTxt">Ürünlerini eklemek ve düzenlemek için şifreni gir.</p>
     <form id="loginForm">
       <label class="field"><span>Şifre</span><input type="password" id="pw" autocomplete="current-password" required></label>
       <button class="btn" type="submit" id="loginBtn">Giriş Yap</button>
       <p class="err" id="loginErr"></p>
+      <a href="#" class="mini-link" id="toSetup">Kurulum / anahtarı yenile</a>
+    </form>
+    <form id="setupForm" hidden>
+      <label class="field"><span>GitHub anahtarı</span><input type="password" id="ghTok" autocomplete="off" placeholder="github_pat_..." required><small>Bir kez girilir, panel şifresiyle kilitlenip saklanır.</small></label>
+      <label class="field"><span>Panel şifresi</span><input type="password" id="pw1" autocomplete="new-password" required><small>En az 8 karakter. Giriş için bu kullanılacak.</small></label>
+      <label class="field"><span>Şifre tekrar</span><input type="password" id="pw2" autocomplete="new-password" required></label>
+      <button class="btn" type="submit" id="setupBtn">Kurulumu Tamamla</button>
+      <p class="err" id="setupErr"></p>
+      <a href="#" class="mini-link" id="toLogin">Girişe dön</a>
     </form>
   </div>
 </section>
@@ -34,8 +43,8 @@
 <!-- UYGULAMA -->
 <div id="shell" hidden>
   <header class="top">
-    <img src="/assets/logo.svg" alt="Suutim" class="top-logo">
-    <a class="top-link" href="/" target="_blank" rel="noopener">Siteyi gör
+    <img src="../assets/logo.svg" alt="Suutim" class="top-logo">
+    <a class="top-link" href="../" target="_blank" rel="noopener">Siteyi gör
       <svg viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5"/></svg></a>
   </header>
   <main id="view"></main>
@@ -44,7 +53,7 @@
     <button data-tab="vitrin"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11" rx="2"/><path d="M8 19.5h8M10 15.5v4M14 15.5v4"/></svg><span>Vitrin</span></button>
     <button data-tab="ekle" class="add-tab"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span>Ürün Ekle</span></button>
     <button data-tab="ayarlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg><span>Ayarlar</span></button>
-    <a href="/" target="_blank" class="tab-link"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 5l8 6.5V20h-5v-5h-6v5H4z"/></svg><span>Site</span></a>
+    <a href="../" target="_blank" class="tab-link"><svg viewBox="0 0 24 24"><path d="M4 11.5L12 5l8 6.5V20h-5v-5h-6v5H4z"/></svg><span>Site</span></a>
   </nav>
 </div>
 
@@ -55,6 +64,6 @@
 <div class="busy" id="busy"><div class="spin"></div><p id="busyText">Kaydediliyor…</p></div>
 <input type="file" id="filePick" accept="image/*" multiple hidden>
 
-<script src="/panel/panel.js"></script>
+<script src="panel.js"></script>
 </body>
 </html>
