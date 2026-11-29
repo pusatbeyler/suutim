@@ -6,8 +6,8 @@ backend:
     update: "Panel: {{collection}} güncellendi"
 
 locale: tr
-site_url: /
-logo_url: /assets/favicon.svg
+site_url: https://suutim.pages.dev
+logo_url: https://suutim.pages.dev/assets/favicon.svg
 media_folder: images/urunler
 public_folder: /images/urunler
 
