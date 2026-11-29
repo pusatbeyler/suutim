@@ -1,6 +1,19 @@
 {
   "urunler": [
     {
+      "ad": "Taşlı fiyonk küpe",
+      "slug": "tasli-fiyonk-kupe",
+      "kategori": "kupe",
+      "fiyat": 250,
+      "gorsel": "images/urunler/tasli-fiyonk-kupe-mx27ovc5-0.jpg",
+      "ek_gorseller": [],
+      "aciklama": "",
+      "malzeme": "",
+      "yeni": true,
+      "stokta": true,
+      "yayinda": true
+    },
+    {
       "ad": "Taşlı gümüş küpe",
       "slug": "tasli-gumus-kupe",
       "kategori": "kupe",
