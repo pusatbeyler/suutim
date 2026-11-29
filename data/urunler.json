@@ -1,6 +1,19 @@
 {
   "urunler": [
     {
+      "ad": "xuping taşlı kalp bileklik",
+      "slug": "xuping-tasli-kalp-bileklik",
+      "kategori": "bileklik",
+      "fiyat": 300,
+      "gorsel": "images/urunler/xuping-tasli-kalp-bileklik-mx270qq8-0.jpg",
+      "ek_gorseller": [],
+      "aciklama": "",
+      "malzeme": "",
+      "yeni": true,
+      "stokta": true,
+      "yayinda": true
+    },
+    {
       "ad": "Kalp taşlı bileklik",
       "slug": "kalp-tasli-bileklik",
       "kategori": "bileklik",
