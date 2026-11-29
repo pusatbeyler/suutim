@@ -1,6 +1,19 @@
 {
   "urunler": [
     {
+      "ad": "Kalp taşlı bileklik",
+      "slug": "kalp-tasli-bileklik",
+      "kategori": "bileklik",
+      "fiyat": 265,
+      "gorsel": "images/urunler/kalp-tasli-bileklik-mx26waiw-0.jpg",
+      "ek_gorseller": [],
+      "aciklama": "",
+      "malzeme": "Sade Gümüş kalp",
+      "yeni": true,
+      "stokta": true,
+      "yayinda": true
+    },
+    {
       "ad": "Xuping taşlı bileklik kombo",
       "slug": "xuping-tasli-bileklik-kombo",
       "kategori": "bileklik",
