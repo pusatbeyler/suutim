@@ -93,12 +93,14 @@
     b.onclick = function () {
       var t = b.getAttribute('data-tab');
       if (t === 'ekle') { openForm(null); return; }
+      if (t === 'vitrin' && tab !== 'vitrin') V = null;
       tab = t; render(); window.scrollTo(0, 0);
     };
   });
 
   function render() {
     document.querySelectorAll('.tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
+    if (tab === 'vitrin') { if (!V) initV(); view.innerHTML = vVitrin(); wireVitrin(); return; }
     view.innerHTML = tab === 'ayarlar' ? vAyarlar() : vUrunler();
     wire();
   }
@@ -132,7 +134,6 @@
     }
     return '<h1 class="hello">Ayarlar</h1><p class="sub">Sitede görünen iletişim bilgileri ve yazılar.</p>' +
       '<div class="sec-t">İletişim</div>' + f('whatsapp', 'WhatsApp numarası', 'Örnek: 905331234567 (başında 90, boşluksuz)', 'tel') + f('instagram', 'Instagram kullanıcı adı', 'Sadece kullanıcı adı, @ olmadan') +
-      '<div class="sec-t">Ana sayfa</div>' + f('duyuru', 'Duyuru yazısı') + f('hero_ust', 'Vitrin küçük başlık') + f('hero_baslik', 'Vitrin büyük başlık') +
       '<div class="sec-t">Hakkımızda</div>' + f('hakkimizda', 'Hakkımızda yazısı', '', 'area') + f('kargo_bilgi', 'Kargo bilgisi', '', 'area') +
       '<button class="btn" id="saveSet" style="margin-top:8px">' + ICON.check + ' Ayarları Kaydet</button>' +
       '<button class="btn ghost" id="logout" style="margin-top:10px">Çıkış Yap</button>';
@@ -242,6 +243,7 @@
   document.getElementById('filePick').onchange = function (e) {
     var files = [].slice.call(e.target.files || []);
     e.target.value = '';
+    if (files.length && pickCb) { var cb = pickCb; pickCb = null; busy(true, 'Fotoğraf hazırlanıyor…'); resize(files[0]).then(cb).catch(function (x) { toast(x.message, true); }).then(function () { busy(false); }); return; }
     if (!files.length || !F) return;
     busy(true, 'Fotoğraflar hazırlanıyor…');
     Promise.all(files.map(resize)).then(function (urls) {
@@ -286,6 +288,101 @@
     persist((old ? 'güncellendi: ' : 'eklendi: ') + ad, uploads).then(function (ok) {
       if (ok) { closeForm(); tab = 'urunler'; render(); }
       else data.urunler = snapshot;
+    });
+  }
+
+
+  /* ---------- vitrin (ana sayfa) ---------- */
+  var V = null, pickCb = null;
+  var LINKS = [{ v: '#/urunler', ad: 'Tümü' }].concat(KAT.map(function (k) { return { v: '#/kategori/' + k.id, ad: k.ad }; }));
+  function clone(o) { return JSON.parse(JSON.stringify(o || null)); }
+  function initV() {
+    var s = data.site;
+    V = {
+      duyuru: s.duyuru || '',
+      slaytlar: clone(s.slaytlar) || [{ gorsel: s.hero_mobil || '/images/hero-mobil.jpg', gorsel_masaustu: s.hero_masaustu, ust: s.hero_ust || '', baslik: s.hero_baslik || '', buton: 'Koleksiyonu Keşfet', link: '#/urunler' }],
+      banner: clone(s.banner) || { gorsel: '', ust: '', baslik: '', buton: 'İncele', link: '#/urunler' }
+    };
+  }
+  function pickPhoto(cb) { pickCb = cb; var fp = document.getElementById('filePick'); fp.multiple = false; fp.click(); setTimeout(function () { fp.multiple = true; }, 500); }
+  function linkChips(cur, attr) {
+    return '<div class="cats links">' + LINKS.map(function (l) { return '<button type="button" ' + attr + ' data-v="' + l.v + '"' + (cur === l.v ? ' class="on"' : '') + '>' + l.ad + '</button>'; }).join('') + '</div>';
+  }
+  function slideCard(x, i, n) {
+    var src = x.preview || previews[x.gorsel] || x.gorsel;
+    return '<div class="vcard" data-si="' + i + '">' +
+      '<div class="vimg">' + (src ? '<img src="' + esc(src) + '" alt="">' : '') + '<div class="vcap"><small>' + esc(x.ust) + '</small><b>' + esc(x.baslik) + '</b></div>' +
+        '<span class="vno">' + (i + 1) + '. slayt</span><button class="vph" data-sph="' + i + '">' + ICON.cam + ' Fotoğrafı değiştir</button></div>' +
+      '<div class="vbody">' +
+        '<label class="field"><span>Küçük yazı</span><input data-sf="ust" value="' + esc(x.ust) + '" placeholder="Örn. Yeni Koleksiyon"></label>' +
+        '<label class="field"><span>Büyük yazı</span><input data-sf="baslik" value="' + esc(x.baslik) + '" placeholder="Örn. Her gün takılacak kadar sade."></label>' +
+        '<label class="field"><span>Buton yazısı</span><input data-sf="buton" value="' + esc(x.buton) + '" placeholder="Örn. Koleksiyonu Keşfet"></label>' +
+        '<div class="field"><span>Dokununca nereye gitsin?</span>' + linkChips(x.link, 'data-sl') + '</div>' +
+        '<div class="vtools"><button class="btn ghost sm" data-up="' + i + '"' + (i ? '' : ' disabled') + '>↑ Yukarı</button><button class="btn ghost sm" data-down="' + i + '"' + (i < n - 1 ? '' : ' disabled') + '>↓ Aşağı</button><button class="btn ghost sm red" data-sdel="' + i + '"' + (n > 1 ? '' : ' disabled') + '>' + ICON.trash + ' Sil</button></div>' +
+      '</div></div>';
+  }
+  function vVitrin() {
+    var b = V.banner, bsrc = b.preview || previews[b.gorsel] || b.gorsel;
+    return '<h1 class="hello">Vitrin</h1><p class="sub">Sitenin ana sayfasında en üstte dönen slaytlar ve ortadaki büyük kutu.</p>' +
+      '<div class="sec-t">Duyuru şeridi</div><label class="field"><input id="vDuyuru" value="' + esc(V.duyuru) + '" placeholder="Örn. Kargo bedava!"><small>Sitenin en üstündeki ince yazı. Boş bırakırsan görünmez.</small></label>' +
+      '<div class="sec-t">Slaytlar</div>' + V.slaytlar.map(function (x, i) { return slideCard(x, i, V.slaytlar.length); }).join('') +
+      (V.slaytlar.length < 6 ? '<button class="btn ghost" id="addSlide">+ Yeni slayt ekle</button>' : '') +
+      '<p class="hint">İpucu: Yatay (geniş) fotoğraflar bilgisayarda, dik fotoğraflar telefonda daha güzel görünür.</p>' +
+      '<div class="sec-t">Orta kutu</div>' +
+      '<div class="vcard" id="bCard"><div class="vimg dark">' + (bsrc ? '<img src="' + esc(bsrc) + '" alt="">' : '') + '<div class="vcap"><small>' + esc(b.ust) + '</small><b>' + esc(b.baslik) + '</b></div><button class="vph" id="bPh">' + ICON.cam + ' Fotoğrafı değiştir</button></div>' +
+        '<div class="vbody">' +
+        '<label class="field"><span>Küçük yazı</span><input data-bf="ust" value="' + esc(b.ust) + '"></label>' +
+        '<label class="field"><span>Büyük yazı</span><input data-bf="baslik" value="' + esc(b.baslik) + '"></label>' +
+        '<label class="field"><span>Buton yazısı</span><input data-bf="buton" value="' + esc(b.buton) + '"></label>' +
+        '<div class="field"><span>Dokununca nereye gitsin?</span>' + linkChips(b.link, 'data-bl') + '</div></div></div>' +
+      '<button class="btn" id="saveV" style="margin-top:14px">' + ICON.check + ' Vitrini Kaydet</button>' +
+      '<a class="btn ghost" href="/" target="_blank" style="margin-top:10px">Ana sayfayı gör</a>';
+  }
+  function rerenderV() { var y = window.scrollY; view.innerHTML = vVitrin(); wireVitrin(); window.scrollTo(0, y); }
+  function wireVitrin() {
+    document.getElementById('vDuyuru').oninput = function () { V.duyuru = this.value; };
+    view.querySelectorAll('[data-si]').forEach(function (card) {
+      var i = +card.getAttribute('data-si'), x = V.slaytlar[i];
+      card.querySelectorAll('[data-sf]').forEach(function (inp) {
+        inp.oninput = function () {
+          x[inp.getAttribute('data-sf')] = inp.value;
+          card.querySelector('.vcap small').textContent = x.ust; card.querySelector('.vcap b').textContent = x.baslik;
+        };
+      });
+      card.querySelectorAll('[data-sl]').forEach(function (bt) { bt.onclick = function () { x.link = bt.getAttribute('data-v'); card.querySelectorAll('[data-sl]').forEach(function (o) { o.classList.toggle('on', o === bt); }); }; });
+    });
+    view.querySelectorAll('[data-sph]').forEach(function (bt) { bt.onclick = function () { var x = V.slaytlar[+bt.getAttribute('data-sph')]; pickPhoto(function (u) { x.preview = u; rerenderV(); }); }; });
+    view.querySelectorAll('[data-up]').forEach(function (bt) { bt.onclick = function () { var i = +bt.getAttribute('data-up'); V.slaytlar.splice(i - 1, 0, V.slaytlar.splice(i, 1)[0]); rerenderV(); }; });
+    view.querySelectorAll('[data-down]').forEach(function (bt) { bt.onclick = function () { var i = +bt.getAttribute('data-down'); V.slaytlar.splice(i + 1, 0, V.slaytlar.splice(i, 1)[0]); rerenderV(); }; });
+    view.querySelectorAll('[data-sdel]').forEach(function (bt) { bt.onclick = function () { if (confirm('Bu slayt silinsin mi?')) { V.slaytlar.splice(+bt.getAttribute('data-sdel'), 1); rerenderV(); } }; });
+    var add = document.getElementById('addSlide');
+    if (add) add.onclick = function () { pickPhoto(function (u) { V.slaytlar.push({ preview: u, ust: '', baslik: '', buton: 'Keşfet', link: '#/urunler' }); rerenderV(); setTimeout(function () { var c = view.querySelectorAll('[data-si]'); c[c.length - 1].scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50); }); };
+    var bc = document.getElementById('bCard'), b = V.banner;
+    bc.querySelectorAll('[data-bf]').forEach(function (inp) { inp.oninput = function () { b[inp.getAttribute('data-bf')] = inp.value; bc.querySelector('.vcap small').textContent = b.ust; bc.querySelector('.vcap b').textContent = b.baslik; }; });
+    bc.querySelectorAll('[data-bl]').forEach(function (bt) { bt.onclick = function () { b.link = bt.getAttribute('data-v'); bc.querySelectorAll('[data-bl]').forEach(function (o) { o.classList.toggle('on', o === bt); }); }; });
+    document.getElementById('bPh').onclick = function () { pickPhoto(function (u) { b.preview = u; rerenderV(); }); };
+    document.getElementById('saveV').onclick = saveVitrin;
+  }
+  function saveVitrin() {
+    var stamp = Date.now().toString(36), uploads = [];
+    function take(o, name) {
+      if (!o.preview) return;
+      var path = 'images/ana/' + name + '-' + stamp + '.jpg';
+      uploads.push({ path: path, data: o.preview.split(',')[1] });
+      previews['/' + path] = o.preview;
+      o.gorsel = '/' + path; delete o.gorsel_masaustu; delete o.preview;
+    }
+    if (!V.slaytlar.length) return toast('En az bir slayt olmalı', true);
+    for (var i = 0; i < V.slaytlar.length; i++) if (!V.slaytlar[i].gorsel && !V.slaytlar[i].preview) return toast((i + 1) + '. slayta fotoğraf ekle', true);
+    var backup = clone(V);
+    V.slaytlar.forEach(function (x, i) { take(x, 'slayt-' + (i + 1)); });
+    take(V.banner, 'kutu');
+    var old = clone(data.site);
+    data.site.duyuru = V.duyuru.trim();
+    data.site.slaytlar = clone(V.slaytlar);
+    data.site.banner = clone(V.banner);
+    persist('vitrin güncellendi', uploads).then(function (ok) {
+      if (ok) { rerenderV(); } else { data.site = old; V = backup; rerenderV(); }
     });
   }
 

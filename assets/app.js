@@ -256,14 +256,18 @@
 
   /* ---------- sayfalar ---------- */
   function vHome() {
-    var slidesData = [
+    var defSlides = [
       { img: site.hero_mobil || '/images/hero-mobil.jpg', imgD: site.hero_masaustu || '/images/hero.jpg', ust: site.hero_ust || 'Yeni Koleksiyon', baslik: site.hero_baslik || 'Her gün takılacak kadar sade.', href: '#/urunler', btn: 'Koleksiyonu Keşfet' },
       { img: katImg('kolye'), ust: 'Kolyeler', baslik: 'İnce zincirler, küçük detaylar.', href: '#/kategori/kolye', btn: 'Kolyeleri Gör' },
       { img: katImg('kupe'), ust: 'Küpeler', baslik: 'Her güne bir parıltı.', href: '#/kategori/kupe', btn: 'Küpeleri Gör' }
     ];
+    var slidesData = Array.isArray(site.slaytlar) && site.slaytlar.length ? site.slaytlar.filter(function (x) { return x && x.gorsel; }).map(function (x) {
+      return { img: x.gorsel, imgD: x.gorsel_masaustu || x.gorsel, ust: x.ust || '', baslik: x.baslik || '', href: x.link || '#/urunler', btn: x.buton || 'Keşfet' };
+    }) : defSlides;
+    if (!slidesData.length) slidesData = defSlides;
     var desk = window.innerWidth >= 900;
     var hero = '<div class="hero full"><div class="slides" id="slides">' + slidesData.map(function (x) {
-      return '<a class="slide" href="' + x.href + '"><img src="' + esc(desk && x.imgD ? x.imgD : x.img) + '" alt=""><div class="cap"><small>' + esc(x.ust) + '</small><h3>' + esc(x.baslik) + '</h3><span class="pill">' + x.btn + ' →</span></div></a>';
+      return '<a class="slide" href="' + x.href + '"><img src="' + esc(desk && x.imgD ? x.imgD : x.img) + '" alt=""><div class="cap"><small>' + esc(x.ust) + '</small><h3>' + esc(x.baslik) + '</h3><span class="pill">' + esc(x.btn) + ' →</span></div></a>';
     }).join('') + '</div><div class="dots" id="slideDots">' + slidesData.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' +
       '<button class="hero-nav prev" data-slide="-1" aria-label="Önceki"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="hero-nav next" data-slide="1" aria-label="Sonraki"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>';
 
@@ -279,10 +283,18 @@
     if (desk && diger.length < 4) diger = [];
     var bannerU = urunler.filter(function (u) { return u.kategori === 'bileklik'; })[0] || urunler[0];
     var h = String(site.instagram || '').replace(/^@/, '');
+    var B = site.banner || {};
+    var bn = {
+      img: B.gorsel || (bannerU ? imgs(bannerU)[0] : ''),
+      ust: B.gorsel || B.ust ? B.ust || '' : (bannerU ? kat(bannerU.kategori).cogul : ''),
+      baslik: B.baslik || 'Bileğine küçük bir dokunuş',
+      btn: B.buton || 'İncele',
+      href: B.link || (bannerU ? '#/kategori/' + bannerU.kategori : '#/urunler')
+    };
 
     return hero + cats +
       '<div class="sec"><div class="sec-h"><h2>Yeni Gelenler</h2><a href="#/urunler">Tümü</a></div><div class="grid">' + yeni.slice(0, desk ? 8 : 4).map(card).join('') + '</div></div>' +
-      (bannerU ? '<a class="banner" href="#/kategori/' + esc(bannerU.kategori) + '"><img src="' + esc(imgs(bannerU)[0]) + '" alt=""><div><small>' + esc(kat(bannerU.kategori).cogul) + '</small><h3>Bileğine küçük bir dokunuş</h3><span class="pill">İncele →</span></div></a>' : '') +
+      (bn.img ? '<a class="banner" href="' + esc(bn.href) + '"><img src="' + esc(bn.img) + '" alt=""><div><small>' + esc(bn.ust) + '</small><h3>' + esc(bn.baslik) + '</h3><span class="pill">' + esc(bn.btn) + ' →</span></div></a>' : '') +
       (indirim.length > 1 ? '<div class="sec"><div class="sec-h"><h2>Fırsatlar</h2><a href="#/urunler">Tümü</a></div><div class="hscroll">' + indirim.map(card).join('') + '</div></div>' : '') +
       (diger.length ? '<div class="sec"><div class="sec-h"><h2>Sizin İçin Seçtiklerimiz</h2><a href="#/urunler">Tümü</a></div><div class="hscroll">' + diger.map(card).join('') + '</div></div>' : '') +
       '<div class="perks"><div class="perk">' + I.truck + '<b>Hızlı Kargo</b><span>1-3 iş günü</span></div><div class="perk">' + I.gift + '<b>Hediye Paketi</b><span>Ücretsiz</span></div><div class="perk">' + I.chat + '<b>Kolay Sipariş</b><span>WhatsApp · Instagram</span></div></div>' +

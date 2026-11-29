@@ -1,6 +1,6 @@
 import { json, checkSession, gh } from '../../lib/panel-auth.js';
 
-const IMG_DIR = 'images/urunler/';
+const IMG_DIRS = ['images/urunler/', 'images/ana/'];
 
 // Ürünleri, ayarları ve yeni fotoğrafları tek bir commit olarak depoya yazar.
 export async function onRequestPost({ request, env }) {
@@ -13,7 +13,7 @@ export async function onRequestPost({ request, env }) {
   if (body.site && typeof body.site === 'object') files.push({ path: 'data/site.json', content: JSON.stringify(body.site, null, 2) + '\n' });
   const images = Array.isArray(body.images) ? body.images : [];
   for (const im of images) {
-    if (typeof im.path !== 'string' || !im.path.startsWith(IMG_DIR) || im.path.includes('..') || !/\.(jpe?g|png|webp)$/i.test(im.path)) return json({ error: 'Geçersiz fotoğraf adı.' }, 400);
+    if (typeof im.path !== 'string' || !IMG_DIRS.some(function (d) { return im.path.startsWith(d); }) || im.path.includes('..') || !/\.(jpe?g|png|webp)$/i.test(im.path)) return json({ error: 'Geçersiz fotoğraf adı.' }, 400);
     if (typeof im.data !== 'string' || im.data.length > 8_000_000) return json({ error: 'Fotoğraf çok büyük.' }, 400);
   }
   if (!files.length && !images.length) return json({ error: 'Kaydedilecek bir şey yok.' }, 400);
