@@ -45,7 +45,7 @@
   };
 
   /* ---------- GitHub bağlantısı ---------- */
-  var REPO = 'pusatbeyler/suutim', BRANCH = 'main', GH = 'https://api.github.com/repos/' + REPO;
+  var REPO = 'suutim/suutim.github.io', BRANCH = 'main', GH = 'https://api.github.com/repos/' + REPO;
   var ITER = 310000;
   function b64(buf) { var s = '', a = new Uint8Array(buf); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
   function unb64(str) { var s = atob(str), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
