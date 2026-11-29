@@ -1,6 +1,19 @@
 {
   "urunler": [
     {
+      "ad": "Kalpli xuping bileklik",
+      "slug": "kalpli-xuping-bileklik",
+      "kategori": "bileklik",
+      "fiyat": 230,
+      "gorsel": "images/urunler/kalpli-xuping-bileklik-mx272m17-0.jpg",
+      "ek_gorseller": [],
+      "aciklama": "",
+      "malzeme": "",
+      "yeni": true,
+      "stokta": true,
+      "yayinda": true
+    },
+    {
       "ad": "xuping taşlı kalp bileklik",
       "slug": "xuping-tasli-kalp-bileklik",
       "kategori": "bileklik",
