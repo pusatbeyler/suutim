@@ -1,6 +1,19 @@
 {
   "urunler": [
     {
+      "ad": "Taşlı gümüş küpe",
+      "slug": "tasli-gumus-kupe",
+      "kategori": "kupe",
+      "fiyat": 200,
+      "gorsel": "images/urunler/tasli-gumus-kupe-mx27nsy9-0.jpg",
+      "ek_gorseller": [],
+      "aciklama": "",
+      "malzeme": "",
+      "yeni": true,
+      "stokta": true,
+      "yayinda": true
+    },
+    {
       "ad": "Kombo yıldız,ayıcık,kurdele",
       "slug": "kombo-yildiz-ayicik-kurdele",
       "kategori": "kolye",
