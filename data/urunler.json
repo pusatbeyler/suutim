@@ -1,6 +1,19 @@
 {
   "urunler": [
     {
+      "ad": "çeşit çeşit kutu yüzük",
+      "slug": "cesit-cesit-kutu-yuzuk",
+      "kategori": "yuzuk",
+      "fiyat": 500,
+      "gorsel": "images/urunler/cesit-cesit-kutu-yuzuk-mx27y9md-0.jpg",
+      "ek_gorseller": [],
+      "aciklama": "",
+      "malzeme": "",
+      "yeni": true,
+      "stokta": true,
+      "yayinda": true
+    },
+    {
       "ad": "Taş kesim bileklik kombin",
       "slug": "tas-kesim-bileklik-kombin",
       "kategori": "bileklik",
