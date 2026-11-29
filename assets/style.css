@@ -1,0 +1,166 @@
+:root{
+  --gri:#E5E5E5; --gri2:#F4F4F4; --siyah:#141414; --beyaz:#fff;
+  --metin:#141414; --soluk:#6E6E6E; --cizgi:#DADADA;
+  --font:'Montserrat',system-ui,-apple-system,sans-serif;
+  --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--metin);background:var(--beyaz);font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;background:none;border:0;cursor:pointer;color:inherit}
+
+/* üst bant */
+.topbar{background:var(--siyah);color:var(--beyaz);font-size:10px;letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;text-align:center;padding:9px 16px}
+
+/* header */
+.header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:8px;height:64px;padding:0 12px;border-bottom:1px solid var(--cizgi)}
+.logo{justify-self:center}
+.logo img{height:30px;width:auto}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
+.icon-btn svg,.wa-float svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.header-right{display:flex;gap:2px}
+.nav-desktop{display:none}
+
+/* çekmece menü */
+.drawer{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer-panel{position:absolute;inset:0 auto 0 0;width:min(84vw,340px);background:var(--beyaz);transform:translateX(-100%);transition:transform .3s ease;padding:16px 20px;overflow:auto}
+.drawer.open .drawer-panel{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.drawer-head img{height:26px}
+#navMobile a{display:flex;justify-content:space-between;align-items:center;padding:16px 2px;border-bottom:1px solid var(--cizgi);font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+#navMobile a::after{content:'›';font-size:20px;color:var(--soluk)}
+
+/* hero */
+.hero{position:relative;background:var(--gri);overflow:hidden}
+.hero picture,.hero img{width:100%;height:78vh;max-height:720px;min-height:460px;object-fit:cover}
+.hero-text{position:absolute;left:0;right:0;bottom:0;padding:28px 22px 34px;color:var(--beyaz);background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0))}
+.hero-text small{font-size:11px;letter-spacing:.28em;text-transform:uppercase;opacity:.9}
+.hero-text h1{font-weight:300;font-size:30px;line-height:1.2;letter-spacing:.02em;margin:8px 0 18px;max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 26px;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;border:1px solid currentColor;transition:background .2s,color .2s}
+.btn-acik{color:var(--beyaz)}
+.btn-acik:hover{background:var(--beyaz);color:var(--siyah)}
+.btn-koyu{background:var(--siyah);color:var(--beyaz);border-color:var(--siyah)}
+.btn-koyu:hover{background:#333}
+.btn-cizgi{color:var(--siyah)}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* bölüm */
+.section{max-width:var(--max);margin:0 auto;padding:44px 16px}
+.section-head{text-align:center;margin-bottom:24px}
+.section-head h2{font-size:15px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.section-head p{font-size:13px;color:var(--soluk);margin-top:6px}
+
+/* kategori daireleri */
+.cats{display:flex;gap:12px;padding:2px 0 6px}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:1 1 0;min-width:0;text-align:center}
+.cat-img{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--gri);border:1px solid var(--cizgi)}
+.cat-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cat:hover .cat-img img{transform:scale(1.06)}
+.cat span{display:block;margin-top:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+
+/* ürün ızgarası */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 12px}
+.card{display:block}
+.card-img{position:relative;aspect-ratio:4/5;background:var(--gri);overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-img img{transform:scale(1.04)}
+.badge{position:absolute;top:10px;left:10px;background:var(--beyaz);color:var(--siyah);font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:5px 8px}
+.badge.tukendi{background:var(--siyah);color:var(--beyaz)}
+.card-body{padding:10px 2px 0}
+.card-body h3{font-size:12.5px;font-weight:400;letter-spacing:.04em;line-height:1.35}
+.price{margin-top:4px;font-size:13px;font-weight:600}
+.price s{font-weight:400;color:var(--soluk);margin-left:6px;font-size:12px}
+
+/* filtre çipleri */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;height:36px;padding:0 16px;border:1px solid var(--cizgi);font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center}
+.chip.on{background:var(--siyah);color:var(--beyaz);border-color:var(--siyah)}
+
+/* güven bandı */
+.trust{background:var(--gri2)}
+.trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 12px;max-width:var(--max);margin:0 auto;padding:34px 16px}
+.trust-item{text-align:center}
+.trust-item svg{width:28px;height:28px;fill:none;stroke:var(--siyah);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 10px}
+.trust-item b{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.trust-item span{font-size:12px;color:var(--soluk)}
+
+/* hikaye bandı */
+.story{background:var(--siyah);color:var(--beyaz);text-align:center;padding:56px 22px}
+.story img{height:64px;margin:0 auto 18px}
+.story p{max-width:520px;margin:0 auto 22px;font-weight:300;font-size:15px;line-height:1.8;color:#d6d6d6}
+
+/* ürün detayı */
+.pd{max-width:var(--max);margin:0 auto}
+.pd-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--gri)}
+.pd-gallery::-webkit-scrollbar{display:none}
+.pd-gallery img{flex:0 0 100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center}
+.dots{display:flex;justify-content:center;gap:6px;padding:12px 0 0}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--cizgi)}
+.dots i.on{background:var(--siyah)}
+.pd-info{padding:20px 18px 40px}
+.crumb{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--soluk)}
+.pd-info h1{font-size:20px;font-weight:400;letter-spacing:.03em;margin:8px 0 10px;line-height:1.3}
+.pd-price{font-size:18px;font-weight:600}
+.pd-price s{font-size:14px;font-weight:400;color:var(--soluk);margin-left:8px}
+.pd-desc{margin:18px 0 22px;font-size:14px;line-height:1.8;color:#3a3a3a;white-space:pre-line}
+.pd-actions{display:grid;gap:10px}
+.pd-meta{margin-top:24px;border-top:1px solid var(--cizgi)}
+.pd-meta details{border-bottom:1px solid var(--cizgi);padding:16px 0}
+.pd-meta summary{list-style:none;cursor:pointer;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between}
+.pd-meta summary::after{content:'+';font-weight:300;font-size:18px;line-height:1}
+.pd-meta details[open] summary::after{content:'–'}
+.pd-meta p{margin-top:10px;font-size:13px;color:#4a4a4a;line-height:1.7}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:14px 18px 0;color:var(--soluk)}
+
+.page-title{text-align:center;padding:34px 16px 10px}
+.page-title h1{font-size:16px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.page-title p{font-size:12px;color:var(--soluk);margin-top:6px}
+.empty{text-align:center;color:var(--soluk);padding:40px 0;font-size:13px}
+
+/* footer */
+.footer{background:var(--gri);text-align:center;padding:44px 20px calc(90px + env(safe-area-inset-bottom))}
+.footer-logo{height:110px;margin:0 auto 6px}
+.footer-text{font-size:13px;color:var(--soluk)}
+.footer-links{display:flex;justify-content:center;gap:22px;margin:18px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.copy{font-size:11px;color:var(--soluk)}
+
+/* yüzen WhatsApp */
+.wa-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:54px;height:54px;border-radius:50%;background:var(--siyah);color:var(--beyaz);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.wa-float svg{width:26px;height:26px}
+.pd-page .wa-float{display:none}
+
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* masaüstü */
+@media (min-width:900px){
+  .header{grid-template-columns:auto 1fr auto;height:76px;padding:0 32px}
+  #menuBtn{display:none}
+  .logo{justify-self:start}
+  .logo img{height:34px}
+  .nav-desktop{display:flex;justify-content:center;gap:34px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  .nav-desktop a{padding:6px 0;border-bottom:1px solid transparent}
+  .nav-desktop a:hover,.nav-desktop a.on{border-color:var(--siyah)}
+  .hero img,.hero picture{height:76vh}
+  .hero-text{top:0;bottom:0;right:auto;width:50%;display:flex;flex-direction:column;justify-content:center;padding:0 7%;background:linear-gradient(to right,rgba(0,0,0,.45),rgba(0,0,0,0))}
+  .hero-text h1{font-size:44px}
+  .section{padding:70px 32px}
+  .cats{justify-content:center;gap:34px}
+  .cat{flex:0 0 160px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:34px 22px}
+  .trust-grid{grid-template-columns:repeat(4,1fr);padding:44px 32px}
+  .pd{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;padding:24px 32px 60px}
+  .pd-gallery{display:grid;grid-template-columns:1fr;gap:10px;overflow:visible;background:none}
+  .pd-gallery img{background:var(--gri)}
+  .dots{display:none}
+  .pd-info{position:sticky;top:96px;align-self:start;padding:20px 0}
+  .pd-info h1{font-size:26px}
+  .back{padding:20px 32px 0}
+  .chips{justify-content:center}
+}

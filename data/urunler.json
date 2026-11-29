@@ -1,0 +1,12 @@
+{
+  "urunler": [
+    {"ad":"Kalp Kolye","slug":"kalp-kolye","kategori":"kolye","fiyat":349,"eski_fiyat":449,"gorsel":"/images/urunler/kalp-kolye.jpg","aciklama":"İnce zincir üzerinde dolgun, parlak bir kalp. Tek başına ya da katlı kombinlerle günlük şıklık.","malzeme":"Altın kaplama, ayarlanabilir zincir (40-45 cm)","yeni":true,"stokta":true,"yayinda":true},
+    {"ad":"İnci Damla Küpe","slug":"inci-damla-kupe","kategori":"kupe","fiyat":289,"gorsel":"/images/urunler/inci-kupe.jpg","aciklama":"Damla formunda tatlı su incisi ve zarif kanca. Hem gündüz hem özel günler için.","malzeme":"Altın kaplama kanca, tatlı su incisi","yeni":true,"stokta":true,"yayinda":true},
+    {"ad":"Yıldız Bileklik","slug":"yildiz-bileklik","kategori":"bileklik","fiyat":219,"gorsel":"/images/urunler/yildiz-bileklik.jpg","aciklama":"İnce zincir ve minik yıldız. Diğer bilekliklerle katlamaya çok uygun.","malzeme":"Gümüş kaplama, ayarlanabilir (16-19 cm)","yeni":true,"stokta":true,"yayinda":true},
+    {"ad":"Tektaş Yüzük","slug":"tektas-yuzuk","kategori":"yuzuk","fiyat":259,"gorsel":"/images/urunler/tektas-yuzuk.jpg","aciklama":"İnce gövde üzerinde tek parlak taş. Sade ama göz alıcı.","malzeme":"Altın kaplama, zirkon taş","yeni":true,"stokta":true,"yayinda":true},
+    {"ad":"Mini Halka Küpe","slug":"mini-halka-kupe","kategori":"kupe","fiyat":239,"gorsel":"/images/urunler/halka-kupe.jpg","aciklama":"Kulağa tam oturan, kalın ve parlak mini halka. Her gün çıkarmadan takılır.","malzeme":"Altın kaplama, çıtçıt kilit","yeni":false,"stokta":true,"yayinda":true},
+    {"ad":"Katlı Madalyon Kolye","slug":"katli-madalyon-kolye","kategori":"kolye","fiyat":329,"gorsel":"/images/urunler/katli-kolye.jpg","aciklama":"Toplu zincir ve yuvarlak madalyonlu iki katlı kolye. Tek parçada katlı görünüm.","malzeme":"Gümüş kaplama, ayarlanabilir zincir","yeni":false,"stokta":true,"yayinda":true},
+    {"ad":"İnci Toplu Bileklik","slug":"inci-toplu-bileklik","kategori":"bileklik","fiyat":299,"gorsel":"/images/urunler/inci-bileklik.jpg","aciklama":"Altın toplar arasında tatlı su incileri. Yaz akşamlarının favorisi.","malzeme":"Altın kaplama toplar, tatlı su incisi","yeni":true,"stokta":true,"yayinda":true},
+    {"ad":"Üçlü Yüzük Seti","slug":"uclu-yuzuk-seti","kategori":"yuzuk","fiyat":279,"gorsel":"/images/urunler/uclu-yuzuk.jpg","aciklama":"Düz, dövme ve burgu dokulu üç ince yüzük. Birlikte ya da ayrı takılabilir.","malzeme":"Gümüş kaplama, 3 adet","yeni":false,"stokta":false,"yayinda":true}
+  ]
+}
