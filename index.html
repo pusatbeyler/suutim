@@ -60,7 +60,12 @@
   <button class="lb-arrow prev" data-lbgo="-1" aria-label="Önceki"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="lb-arrow next" data-lbgo="1" aria-label="Sonraki"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="lb-track" id="lbTrack"></div>
-  <div class="lb-count" id="lbCount"></div>
+  <div class="lb-bar">
+    <button data-lbz="-1" aria-label="Uzaklaştır"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <span id="lbCount">1 / 1</span>
+    <button data-lbz="1" aria-label="Yakınlaştır"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  </div>
+  <div class="lb-tip" id="lbTip">İki parmakla büyüt · çift dokun</div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
