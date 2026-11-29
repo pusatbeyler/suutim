@@ -24,6 +24,7 @@
 <body>
 
 <header class="appbar" id="appbar">
+  <button class="ib" id="menuBtn" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
   <button class="ib" id="backBtn" aria-label="Geri" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <a href="#/" class="brand" id="brand" aria-label="Suutim ana sayfa"><img src="/assets/logo.svg" alt="Suutim"></a>
   <h1 class="appbar-title" id="appTitle" hidden></h1>
@@ -37,6 +38,8 @@
 
 <main id="app" class="app"></main>
 
+<footer class="desk-footer"><div class="df-in" id="dfIn"></div><div class="df-bottom"><span>© <span id="yil"></span> Suutim Takı</span><span>Sade, zarif takılar</span></div></footer>
+
 <nav class="tabbar" id="tabbar">
   <a href="#/" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></svg><span>Ana Sayfa</span></a>
   <a href="#/kategoriler" data-tab="kategoriler"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>Kategoriler</span></a>
@@ -44,6 +47,21 @@
   <a href="#/sepet" data-tab="sepet"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Sepetim</span><i class="cnt" data-cnt></i></a>
   <a href="#/hakkimizda" data-tab="hakkimizda"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><span>Biz</span></a>
 </nav>
+
+<div class="drawer" id="drawer" aria-hidden="true"><aside class="drawer-panel">
+  <div class="drawer-head"><img src="/assets/logo.svg" alt="Suutim"><button class="ib" data-close aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav id="drawerNav"></nav>
+</aside></div>
+
+<div class="sheet" id="sheet" aria-hidden="true"><div class="sheet-panel" id="sheetPanel"></div></div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lb-close" data-lbclose aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-arrow prev" data-lbgo="-1" aria-label="Önceki"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-arrow next" data-lbgo="1" aria-label="Sonraki"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-track" id="lbTrack"></div>
+  <div class="lb-count" id="lbCount"></div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
