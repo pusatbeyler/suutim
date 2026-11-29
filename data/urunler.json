@@ -1,6 +1,19 @@
 {
   "urunler": [
     {
+      "ad": "Taşlı kalpli küpe",
+      "slug": "tasli-kalpli-kupe",
+      "kategori": "kupe",
+      "fiyat": 250,
+      "gorsel": "images/urunler/tasli-kalpli-kupe-mx27qiil-0.jpg",
+      "ek_gorseller": [],
+      "aciklama": "",
+      "malzeme": "",
+      "yeni": true,
+      "stokta": true,
+      "yayinda": true
+    },
+    {
       "ad": "Taşlı yıldız küpe",
       "slug": "tasli-yildiz-kupe",
       "kategori": "kupe",
